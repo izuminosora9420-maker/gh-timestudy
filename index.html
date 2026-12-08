@@ -123,7 +123,7 @@
           <span id="history-count-badge" class="ml-0.5 bg-slate-200 text-slate-700 text-xs px-2 py-0.5 rounded-full font-bold">0</span>
         </button>
         <button id="tab-btn-settings" onclick="switchTab('settings')" class="tab-btn whitespace-nowrap py-3 px-4 border-b-4 font-bold text-sm sm:text-base transition flex items-center gap-2 border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 rounded-t-xl">
-          <span>⚙️</span> 職員・設定
+          <span>⚙️</span> 職員・業務設定
         </button>
       </nav>
     </div>
@@ -242,7 +242,7 @@
       <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
         <div class="mb-4">
           <h3 class="text-base sm:text-lg font-extrabold text-slate-800">④ シフト帯別の自動集計表</h3>
-          <p class="text-xs text-slate-500">開始時刻に基づき「早番 07:00-10:00」「日中 10:00-16:00」「遅番 16:00-20:00」「夜勤 20:00-翌07:00」へ自動振り分けしています</p>
+          <p class="text-xs text-slate-500">開始時刻に基づき「早番 06:00-10:59」「日中 11:00-15:59」「遅番 16:00-20:59」「夜勤 21:00-翌05:59」へ自動振り分けしています</p>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
@@ -250,9 +250,8 @@
               <tr class="bg-slate-50 border-y border-slate-200 text-xs font-extrabold text-slate-600">
                 <th class="py-3 px-4">シフト時間帯区分</th>
                 <th class="py-3 px-4 text-blue-700">直接介護</th>
-                <th class="py-3 px-4 text-emerald-700">生活支援・家事</th>
-                <th class="py-3 px-4 text-amber-700">間接業務・記録</th>
-                <th class="py-3 px-4 text-slate-600">その他</th>
+                <th class="py-3 px-4 text-amber-700">間接業務</th>
+                <th class="py-3 px-4 text-emerald-700">生活支援・その他</th>
                 <th class="py-3 px-4 text-right">合計時間（件数）</th>
               </tr>
             </thead>
@@ -273,7 +272,7 @@
       <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h2 class="text-base sm:text-lg font-extrabold text-slate-800">タイムスタディ記録履歴（事後修正・削除）</h2>
-          <p class="text-xs text-slate-500 mt-0.5">押し忘れや切り替え遅れがあった場合は「編集」から職員名・業務・開始/終了時刻を修正できます</p>
+          <p class="text-xs text-slate-500 mt-0.5">押し忘れや切り替え遅れがあった場合は「編集」から職員名・業務・開始/終了時刻・メモを修正できます</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
@@ -283,10 +282,6 @@
 
           <select id="filter-category" onchange="renderHistoryTable()" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
             <option value="ALL">すべてのカテゴリー</option>
-            <option value="direct">直接介護</option>
-            <option value="life">生活支援・家事</option>
-            <option value="indirect">間接業務・記録</option>
-            <option value="other">その他</option>
           </select>
 
           <button onclick="openAddHistoryModal()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-teal-600 text-white text-sm font-bold hover:bg-teal-700 transition shadow-xs">
@@ -306,6 +301,7 @@
                 <th class="py-3.5 px-4">業務名</th>
                 <th class="py-3.5 px-4">開始 〜 終了</th>
                 <th class="py-3.5 px-4 text-right">所要時間</th>
+                <th class="py-3.5 px-4">メモ</th>
                 <th class="py-3.5 px-4 text-center">操作</th>
               </tr>
             </thead>
@@ -319,36 +315,36 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 画面④：職員・設定（職員管理・サンプル投入・データ初期化）             -->
+    <!-- 画面④：職員・カテゴリー・業務項目設定                                -->
     <!-- ===================================================================== -->
     <section id="view-settings" class="hidden space-y-6">
       
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         
-        <!-- 職員管理カード（追加・名前変更・削除・並び替え） -->
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4">
-          <div>
-            <h2 class="text-base sm:text-lg font-extrabold text-slate-800">1. 職員リストの登録・名前変更・並び替え</h2>
-            <p class="text-xs text-slate-500 mt-0.5">ホームボードに表示される職員を管理します（↑↓ボタンで表示順を並び替えできます）</p>
-          </div>
-
-          <form onsubmit="addStaff(event)" class="flex gap-2">
-            <input type="text" id="new-staff-name" placeholder="新しい職員名を入力（例：中村）" required maxlength="12" class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:ring-2 focus:ring-teal-500 focus:outline-none" />
-            <button type="submit" class="px-5 py-2.5 rounded-xl bg-teal-600 text-white text-sm font-bold hover:bg-teal-700 shrink-0 shadow-xs">追加</button>
-          </form>
-
-          <div id="settings-staff-list" class="divide-y divide-slate-100 border border-slate-200 rounded-2xl overflow-hidden">
-            <!-- JSで動的生成 -->
-          </div>
-        </div>
-
-        <!-- 業務項目一覧確認 & データ管理カード -->
+        <!-- 左カラム：職員管理 + データ管理 -->
         <div class="space-y-6">
+          <!-- 職員管理カード（追加・名前変更・削除・並び替え） -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-800">職員リストの登録・名前変更・並び替え</h2>
+              <p class="text-xs text-slate-500 mt-0.5">ホームボードに表示される職員を管理します（↑↓ボタンで表示順を並び替えできます）</p>
+            </div>
+
+            <form onsubmit="addStaff(event)" class="flex gap-2">
+              <input type="text" id="new-staff-name" placeholder="新しい職員名を入力（例：中村）" required maxlength="12" class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:ring-2 focus:ring-teal-500 focus:outline-none" />
+              <button type="submit" class="ipad-btn px-5 py-2.5 rounded-xl bg-teal-600 text-white text-sm font-bold hover:bg-teal-700 shrink-0 shadow-xs">＋ 追加</button>
+            </form>
+
+            <div id="settings-staff-list" class="divide-y divide-slate-100 border border-slate-200 rounded-2xl overflow-hidden">
+              <!-- JSで動的生成 -->
+            </div>
+          </div>
+
           <!-- データ管理 -->
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4">
             <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-slate-800">2. データ管理（サンプルデータ投入・全データ初期化）</h2>
-              <p class="text-xs text-slate-500 mt-0.5">計測中のタイマー状態（開始時刻保持方式）や履歴はiPadのブラウザ内に自動保存されます。</p>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-800">データ管理（サンプル投入・全データ初期化）</h2>
+              <p class="text-xs text-slate-500 mt-0.5">計測中のタイマー状態（開始時刻保持方式）や履歴・設定はiPadのブラウザ内に自動保存されます。</p>
             </div>
 
             <div class="space-y-3">
@@ -365,7 +361,7 @@
               <div class="border border-rose-200 bg-rose-50/50 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <h3 class="font-extrabold text-rose-900 text-sm sm:text-base">🗑️ 全データ初期化（本番開始前リセット）</h3>
-                  <p class="text-xs text-rose-700 mt-0.5">テスト記録した履歴と稼働中のタイマーをすべて消去します（職員リストは保持されます）。</p>
+                  <p class="text-xs text-rose-700 mt-0.5">テスト記録した履歴と稼働中のタイマーをすべて消去します（職員・カテゴリー・業務項目は保持されます）。</p>
                 </div>
                 <button id="reset-trigger-btn" onclick="confirmResetStep()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold transition shadow-xs shrink-0">
                   全データ初期化
@@ -373,17 +369,104 @@
               </div>
             </div>
           </div>
+        </div>
 
-          <!-- 業務項目一覧（確認用） -->
-          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3">
-            <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-slate-800">3. 登録済み業務カテゴリー・項目一覧（全12項目）</h2>
-              <p class="text-xs text-slate-500 mt-0.5">グループホームの業務特性に合わせた標準12項目が設定されています。</p>
+        <!-- 右カラム：① 業務カテゴリー設定（先に設定） → ② 業務項目設定（カテゴリー選択後に登録） -->
+        <div class="space-y-6">
+
+          <!-- ① 業務カテゴリー設定カード -->
+          <div class="bg-white rounded-2xl p-5 border-2 border-teal-200 shadow-xs space-y-4">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="inline-block text-[11px] font-extrabold text-teal-800 bg-teal-100 px-2.5 py-0.5 rounded-full mb-1">STEP 1・先に設定</span>
+                <h2 class="text-base sm:text-lg font-extrabold text-slate-800">① 業務カテゴリー設定</h2>
+                <p class="text-xs text-slate-500 mt-0.5">カテゴリーを追加・編集・並び替え・削除できます。ここで登録したカテゴリーを「② 業務項目設定」で選択します。</p>
+              </div>
             </div>
-            <div id="settings-task-preview" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+
+            <form onsubmit="addCategory(event)" class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div class="sm:col-span-1">
+                  <label class="block text-[11px] font-extrabold text-slate-600 mb-1">カテゴリー名</label>
+                  <input type="text" id="new-cat-name" placeholder="例：見守り・巡視" required maxlength="18" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold focus:ring-2 focus:ring-teal-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-extrabold text-slate-600 mb-1">カラーテーマ</label>
+                  <select id="new-cat-color" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                    <option value="blue">青（ブルー）</option>
+                    <option value="emerald">緑（エメラルド）</option>
+                    <option value="amber">黄（アンバー）</option>
+                    <option value="purple">紫（パープル）</option>
+                    <option value="rose">赤・桃（ローズ）</option>
+                    <option value="slate">灰（スレート）</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-extrabold text-slate-600 mb-1">集計区分</label>
+                  <select id="new-cat-group" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                    <option value="direct">直接介護</option>
+                    <option value="indirect">間接業務</option>
+                    <option value="other">生活支援・その他</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="ipad-btn w-full py-2.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-extrabold transition shadow-xs">
+                ＋ カテゴリーを追加
+              </button>
+            </form>
+
+            <div id="settings-category-list" class="divide-y divide-slate-100 border border-slate-200 rounded-2xl overflow-hidden">
               <!-- JSで動的生成 -->
             </div>
           </div>
+
+          <!-- ② 業務項目設定カード（登録済みカテゴリーを選択してから追加・管理） -->
+          <div class="bg-white rounded-2xl p-5 border-2 border-indigo-200 shadow-xs space-y-4">
+            <div>
+              <span class="inline-block text-[11px] font-extrabold text-indigo-800 bg-indigo-100 px-2.5 py-0.5 rounded-full mb-1">STEP 2・カテゴリー選択後に登録</span>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-800">② 業務項目設定</h2>
+              <p class="text-xs text-slate-500 mt-0.5">登録済みのカテゴリーを選んでから業務項目を追加します。既存の項目も編集・並び替え・削除ができます。</p>
+            </div>
+
+            <form onsubmit="addTaskItem(event)" class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                <div class="sm:col-span-5">
+                  <label for="new-task-category" class="block text-[11px] font-extrabold text-slate-600 mb-1">所属カテゴリーを選択</label>
+                  <select id="new-task-category" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                    <!-- JSで動的生成 -->
+                  </select>
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="new-task-icon" class="block text-[11px] font-extrabold text-slate-600 mb-1">絵文字</label>
+                  <input type="text" id="new-task-icon" value="📋" maxlength="4" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2.5 text-center text-base font-bold focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+                </div>
+                <div class="sm:col-span-5">
+                  <label for="new-task-name" class="block text-[11px] font-extrabold text-slate-600 mb-1">業務項目名</label>
+                  <input type="text" id="new-task-name" placeholder="例：服薬セット・確認" required maxlength="24" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+                </div>
+              </div>
+              <div>
+                <label for="new-task-memo" class="block text-[11px] font-extrabold text-slate-600 mb-1">任意メモ（任意・ボタンや一覧の補足用）</label>
+                <input type="text" id="new-task-memo" placeholder="例：朝夕の服薬確認と残薬チェック" maxlength="40" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+              </div>
+              <button type="submit" class="ipad-btn w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold transition shadow-xs">
+                ＋ 選択したカテゴリーに業務項目を追加
+              </button>
+            </form>
+
+            <!-- カテゴリー絞り込み表示バー -->
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <span class="text-xs font-extrabold text-slate-600">登録済み業務項目一覧</span>
+              <select id="settings-task-filter-cat" onchange="renderSettingsTaskList()" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="ALL">すべてのカテゴリーを表示</option>
+              </select>
+            </div>
+
+            <div id="settings-task-list" class="divide-y divide-slate-100 border border-slate-200 rounded-2xl overflow-hidden max-h-[420px] overflow-y-auto">
+              <!-- JSで動的生成 -->
+            </div>
+          </div>
+
         </div>
 
       </div>
@@ -505,6 +588,11 @@
         </div>
         <p class="text-xs text-slate-500">※終了時刻が開始時刻より前の場合は翌日終了（夜勤跨ぎ）として自動計算します。</p>
 
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">メモ（任意）</label>
+          <input type="text" id="edit-memo" maxlength="80" placeholder="押し忘れ修正の理由や業務メモなど" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none" />
+        </div>
+
         <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
           <button type="button" onclick="closeModal('edit-history-modal')" class="px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200">キャンセル</button>
           <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-teal-600 hover:bg-teal-700 shadow-xs">保存する</button>
@@ -531,6 +619,120 @@
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeModal('edit-staff-modal')" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 bg-slate-100">キャンセル</button>
           <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold text-white bg-teal-600 hover:bg-teal-700">変更する</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- モーダル5：業務カテゴリー編集                                         -->
+  <!-- ===================================================================== -->
+  <div id="edit-category-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-lg font-extrabold text-slate-800">業務カテゴリーの編集</h3>
+        <button onclick="closeModal('edit-category-modal')" class="text-slate-400 hover:text-slate-600 text-2xl font-bold px-2">&times;</button>
+      </div>
+      <form onsubmit="saveCategoryEdit(event)" class="space-y-4">
+        <input type="hidden" id="edit-cat-id" />
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">カテゴリー名</label>
+          <input type="text" id="edit-cat-name" required maxlength="18" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold focus:ring-2 focus:ring-teal-500 focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">カラーテーマ</label>
+            <select id="edit-cat-color" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold focus:ring-2 focus:ring-teal-500 focus:outline-none">
+              <option value="blue">青（ブルー）</option>
+              <option value="emerald">緑（エメラルド）</option>
+              <option value="amber">黄（アンバー）</option>
+              <option value="purple">紫（パープル）</option>
+              <option value="rose">赤・桃（ローズ）</option>
+              <option value="slate">灰（スレート）</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">集計区分</label>
+            <select id="edit-cat-group" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold focus:ring-2 focus:ring-teal-500 focus:outline-none">
+              <option value="direct">直接介護</option>
+              <option value="indirect">間接業務</option>
+              <option value="other">生活支援・その他</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('edit-category-modal')" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 bg-slate-100">キャンセル</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold text-white bg-teal-600 hover:bg-teal-700">保存する</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- モーダル6：カテゴリー削除時の紐づく業務項目処理選択                 -->
+  <!-- ===================================================================== -->
+  <div id="delete-category-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-lg font-extrabold text-rose-800">⚠️ カテゴリーの削除確認</h3>
+        <button onclick="closeModal('delete-category-modal')" class="text-slate-400 hover:text-slate-600 text-2xl font-bold px-2">&times;</button>
+      </div>
+      <input type="hidden" id="delete-cat-id" />
+      <p id="delete-cat-message" class="text-sm text-slate-700 leading-relaxed font-medium"></p>
+
+      <div id="delete-cat-move-box" class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
+        <label for="delete-cat-target" class="block text-xs font-extrabold text-slate-700">
+          別のカテゴリーへ移動してから削除する場合：
+        </label>
+        <select id="delete-cat-target" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold focus:ring-2 focus:ring-teal-500 focus:outline-none"></select>
+        <button type="button" onclick="executeCategoryDelete('move')" class="ipad-btn w-full py-2.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-extrabold transition">
+          移動して削除する
+        </button>
+      </div>
+
+      <div class="pt-1 flex flex-col gap-2">
+        <button type="button" onclick="executeCategoryDelete('cascade')" class="ipad-btn w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-extrabold transition">
+          紐づく業務項目もまとめて削除する
+        </button>
+        <button type="button" onclick="closeModal('delete-category-modal')" class="w-full py-2 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">
+          キャンセル
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- モーダル7：業務項目の編集                                             -->
+  <!-- ===================================================================== -->
+  <div id="edit-task-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-lg font-extrabold text-slate-800">業務項目の編集</h3>
+        <button onclick="closeModal('edit-task-modal')" class="text-slate-400 hover:text-slate-600 text-2xl font-bold px-2">&times;</button>
+      </div>
+      <form onsubmit="saveTaskItemEdit(event)" class="space-y-4">
+        <input type="hidden" id="edit-task-id" />
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">所属カテゴリー</label>
+          <select id="edit-task-category" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold focus:ring-2 focus:ring-indigo-500 focus:outline-none"></select>
+        </div>
+        <div class="grid grid-cols-4 gap-2.5">
+          <div class="col-span-1">
+            <label class="block text-xs font-bold text-slate-700 mb-1">絵文字</label>
+            <input type="text" id="edit-task-icon" maxlength="4" class="w-full rounded-xl border border-slate-300 px-2 py-2.5 text-center text-base font-bold focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+          </div>
+          <div class="col-span-3">
+            <label class="block text-xs font-bold text-slate-700 mb-1">業務項目名</label>
+            <input type="text" id="edit-task-name" required maxlength="24" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">任意メモ</label>
+          <input type="text" id="edit-task-memo" maxlength="40" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('edit-task-modal')" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 bg-slate-100">キャンセル</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700">保存する</button>
         </div>
       </form>
     </div>
@@ -572,30 +774,24 @@
   <!-- JavaScript アプリケーションロジック -->
   <script>
     // =========================================================================
-    // 1. 定数・グループホーム特化業務カテゴリー＆12項目定義
+    // 1. 定数・カラーテーマ＆グループホーム初期カテゴリー/業務項目定義
     // =========================================================================
-    const STORAGE_KEY = 'gh_timestudy_card_ui_v1';
+    const STORAGE_KEY = 'gh_timestudy_custom_cat_task_v1';
 
-    const CATEGORIES = {
-      direct: {
-        id: 'direct',
-        name: '直接介護・身体支援',
-        shortName: '直接介護',
-        // ホームボードカード（計測中）のスタイル
+    const COLOR_THEMES = {
+      blue: {
+        label: '青（ブルー）',
         cardBgClass: 'bg-blue-50/90 border-blue-500',
         cardHeaderBadgeClass: 'bg-blue-600 text-white',
         cardTimerClass: 'text-blue-700',
-        // モーダル内業務ボタンのスタイル
         btnClass: 'bg-blue-50 hover:bg-blue-100 border-blue-300 text-blue-950',
         activeBtnClass: 'bg-blue-600 text-white border-blue-700 ring-4 ring-blue-300',
         badgeClass: 'bg-blue-100 text-blue-800 border-blue-200',
         dotColor: 'bg-blue-500',
         chartColor: '#2563eb'
       },
-      life: {
-        id: 'life',
-        name: '生活支援・家事・見守り',
-        shortName: '生活支援',
+      emerald: {
+        label: '緑（エメラルド）',
         cardBgClass: 'bg-emerald-50/90 border-emerald-500',
         cardHeaderBadgeClass: 'bg-emerald-600 text-white',
         cardTimerClass: 'text-emerald-700',
@@ -605,10 +801,8 @@
         dotColor: 'bg-emerald-500',
         chartColor: '#059669'
       },
-      indirect: {
-        id: 'indirect',
-        name: '間接業務・記録・連携',
-        shortName: '間接・記録',
+      amber: {
+        label: '黄（アンバー）',
         cardBgClass: 'bg-amber-50/90 border-amber-500',
         cardHeaderBadgeClass: 'bg-amber-500 text-white',
         cardTimerClass: 'text-amber-700',
@@ -618,10 +812,30 @@
         dotColor: 'bg-amber-500',
         chartColor: '#d97706'
       },
-      other: {
-        id: 'other',
-        name: 'その他・休憩',
-        shortName: 'その他',
+      purple: {
+        label: '紫（パープル）',
+        cardBgClass: 'bg-purple-50/90 border-purple-500',
+        cardHeaderBadgeClass: 'bg-purple-600 text-white',
+        cardTimerClass: 'text-purple-700',
+        btnClass: 'bg-purple-50 hover:bg-purple-100 border-purple-300 text-purple-950',
+        activeBtnClass: 'bg-purple-600 text-white border-purple-700 ring-4 ring-purple-300',
+        badgeClass: 'bg-purple-100 text-purple-800 border-purple-200',
+        dotColor: 'bg-purple-500',
+        chartColor: '#7c3aed'
+      },
+      rose: {
+        label: '赤・桃（ローズ）',
+        cardBgClass: 'bg-rose-50/90 border-rose-500',
+        cardHeaderBadgeClass: 'bg-rose-600 text-white',
+        cardTimerClass: 'text-rose-700',
+        btnClass: 'bg-rose-50 hover:bg-rose-100 border-rose-300 text-rose-950',
+        activeBtnClass: 'bg-rose-600 text-white border-rose-700 ring-4 ring-rose-300',
+        badgeClass: 'bg-rose-100 text-rose-800 border-rose-200',
+        dotColor: 'bg-rose-500',
+        chartColor: '#e11d48'
+      },
+      slate: {
+        label: '灰（スレート）',
         cardBgClass: 'bg-slate-100 border-slate-500',
         cardHeaderBadgeClass: 'bg-slate-600 text-white',
         cardTimerClass: 'text-slate-700',
@@ -633,23 +847,32 @@
       }
     };
 
-    const GH_TASKS = [
-      // 青系（直接介護・身体支援）
-      { id: 't1', category: 'direct', icon: '🛁', name: '入浴・清拭介助' },
-      { id: 't2', category: 'direct', icon: '🚻', name: '排泄介助' },
-      { id: 't3', category: 'direct', icon: '🍽', name: '食事・服薬介助' },
-      { id: 't4', category: 'direct', icon: '🚶', name: '移乗・移動・更衣' },
-      // 緑系（生活支援・家事・見守り）
-      { id: 't5', category: 'life', icon: '🍳', name: '食事準備・片付け' },
-      { id: 't6', category: 'life', icon: '🧹', name: '掃除・洗濯・環境整備' },
-      { id: 't7', category: 'life', icon: '💬', name: '見守り・傾聴・レクリエーション' },
-      // 黄系（間接業務・記録・連携）
-      { id: 't8', category: 'indirect', icon: '📝', name: '介護記録・タブレット入力' },
-      { id: 't9', category: 'indirect', icon: '🗣️', name: '申し送り・カンファレンス' },
-      { id: 't10', category: 'indirect', icon: '🏥', name: '医療・家族・外部連携' },
-      // グレー系（その他・休憩）
-      { id: 't11', category: 'other', icon: '☕', name: '休憩・待機' },
-      { id: 't12', category: 'other', icon: '📦', name: 'その他業務' }
+    const REPORT_GROUPS = {
+      direct: { id: 'direct', label: '直接介護', color: '#2563eb', dotClass: 'bg-blue-500' },
+      indirect: { id: 'indirect', label: '間接業務', color: '#d97706', dotClass: 'bg-amber-500' },
+      other: { id: 'other', label: '生活支援・その他', color: '#059669', dotClass: 'bg-emerald-500' }
+    };
+
+    const DEFAULT_CATEGORIES = [
+      { id: 'cat_direct', name: '直接介護・身体支援', color: 'blue', group: 'direct' },
+      { id: 'cat_life', name: '生活支援・家事・見守り', color: 'emerald', group: 'other' },
+      { id: 'cat_indirect', name: '間接業務・記録・連携', color: 'amber', group: 'indirect' },
+      { id: 'cat_other', name: 'その他・休憩', color: 'slate', group: 'other' }
+    ];
+
+    const DEFAULT_TASKS = [
+      { id: 't1', categoryId: 'cat_direct', icon: '🛁', name: '入浴・清拭介助', memo: '' },
+      { id: 't2', categoryId: 'cat_direct', icon: '🚻', name: '排泄介助', memo: '' },
+      { id: 't3', categoryId: 'cat_direct', icon: '🍽', name: '食事・服薬介助', memo: '' },
+      { id: 't4', categoryId: 'cat_direct', icon: '🚶', name: '移乗・移動・更衣', memo: '' },
+      { id: 't5', categoryId: 'cat_life', icon: '🍳', name: '食事準備・片付け', memo: '' },
+      { id: 't6', categoryId: 'cat_life', icon: '🧹', name: '掃除・洗濯・環境整備', memo: '' },
+      { id: 't7', categoryId: 'cat_life', icon: '💬', name: '見守り・傾聴・レクリエーション', memo: '' },
+      { id: 't8', categoryId: 'cat_indirect', icon: '📝', name: '介護記録・タブレット入力', memo: '' },
+      { id: 't9', categoryId: 'cat_indirect', icon: '🗣️', name: '申し送り・カンファレンス', memo: '' },
+      { id: 't10', categoryId: 'cat_indirect', icon: '🏥', name: '医療・家族・外部連携', memo: '' },
+      { id: 't11', categoryId: 'cat_other', icon: '☕', name: '休憩・待機', memo: '' },
+      { id: 't12', categoryId: 'cat_other', icon: '📦', name: 'その他業務', memo: '' }
     ];
 
     const DEFAULT_STAFF = [
@@ -664,6 +887,8 @@
     // アプリケーション状態
     let state = {
       staffList: [...DEFAULT_STAFF],
+      categories: DEFAULT_CATEGORIES.map(c => ({ ...c })),
+      tasks: DEFAULT_TASKS.map(t => ({ ...t })),
       // 同時並行マルチタイマー：{ [staffId]: { taskId, startTime (Unix ms) } }
       activeTimers: {},
       // 確定済み履歴
@@ -680,6 +905,24 @@
     let categoryChartInstance = null;
     let taskRankingChartInstance = null;
     let staffBalanceChartInstance = null;
+
+    // カテゴリーのスタイル情報を取得するヘルパー
+    function getCategoryStyle(categoryId) {
+      const cat = state.categories.find(c => c.id === categoryId) || state.categories[0];
+      const colorKey = (cat && COLOR_THEMES[cat.color]) ? cat.color : 'slate';
+      const theme = COLOR_THEMES[colorKey];
+      const groupKey = (cat && REPORT_GROUPS[cat.group]) ? cat.group : 'other';
+      const groupInfo = REPORT_GROUPS[groupKey];
+      return {
+        id: cat ? cat.id : 'cat_other',
+        name: cat ? cat.name : 'その他',
+        color: colorKey,
+        group: groupKey,
+        groupLabel: groupInfo.label,
+        groupColor: groupInfo.color,
+        ...theme
+      };
+    }
 
     // =========================================================================
     // 2. 初期化 & localStorage 永続化
@@ -709,6 +952,12 @@
           if (Array.isArray(parsed.staffList) && parsed.staffList.length > 0) {
             state.staffList = parsed.staffList;
           }
+          if (Array.isArray(parsed.categories) && parsed.categories.length > 0) {
+            state.categories = parsed.categories;
+          }
+          if (Array.isArray(parsed.tasks)) {
+            state.tasks = parsed.tasks;
+          }
           if (parsed.activeTimers && typeof parsed.activeTimers === 'object') {
             state.activeTimers = parsed.activeTimers;
           }
@@ -725,6 +974,8 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           staffList: state.staffList,
+          categories: state.categories,
+          tasks: state.tasks,
           activeTimers: state.activeTimers,
           records: state.records
         }));
@@ -738,13 +989,13 @@
     // =========================================================================
     // 3. 時刻・フォーマットユーティリティ
     // =========================================================================
-    function formatDurationHMS(ms) {
-      if (ms < 0) ms = 0;
-      const totalSec = Math.floor(ms / 1000);
-      const h = Math.floor(totalSec / 3600);
-      const m = Math.floor((totalSec % 3600) / 60);
-      const s = totalSec % 60;
-      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    // シフト帯判定：早番 06:00-10:59 / 日中 11:00-15:59 / 遅番 16:00-20:59 / 夜勤 21:00-05:59
+    function getShiftZone(ts) {
+      const hour = new Date(ts).getHours();
+      if (hour >= 6 && hour <= 10) return { id: 'early', label: '早番 (06:00〜10:59)' };
+      if (hour >= 11 && hour <= 15) return { id: 'day', label: '日中 (11:00〜15:59)' };
+      if (hour >= 16 && hour <= 20) return { id: 'late', label: '遅番 (16:00〜20:59)' };
+      return { id: 'night', label: '夜勤 (21:00〜05:59)' };
     }
 
     function formatMinutesReadable(minutes) {
@@ -872,12 +1123,12 @@
 
         // 計測中の場合：カテゴリー色に変化し、職員名・業務名・リアルタイム経過時間を大きく表示
         if (active) {
-          const task = GH_TASKS.find(t => t.id === active.taskId) || GH_TASKS[0];
-          const cat = CATEGORIES[task.category] || CATEGORIES.other;
+          const task = state.tasks.find(t => t.id === active.taskId) || state.tasks[0] || { icon: '📋', name: '業務', categoryId: state.categories[0]?.id };
+          const cat = getCategoryStyle(task.categoryId);
           const elapsedStr = formatDurationHMS(now - active.startTime);
 
           return `
-            <button type="button" onclick="openStaffActionModal('${staff.id}')" class="text-left rounded-3xl border-3 border-2 p-5 sm:p-6 transition active:scale-98 flex flex-col justify-between min-h-[168px] card-active-glow ${cat.cardBgClass}">
+            <button type="button" onclick="openStaffActionModal('${staff.id}')" class="text-left rounded-3xl border-2 p-5 sm:p-6 transition active:scale-98 flex flex-col justify-between min-h-[168px] card-active-glow ${cat.cardBgClass}">
               <div class="flex items-center justify-between gap-2 w-full">
                 <div class="flex items-center gap-3 min-w-0">
                   <span class="w-11 h-11 rounded-2xl ${cat.cardHeaderBadgeClass} font-extrabold text-xl flex items-center justify-center shrink-0 shadow-2xs">
@@ -892,8 +1143,9 @@
               </div>
 
               <div class="mt-4 pt-3 border-t border-black/10 w-full">
+                <div class="text-[11px] font-bold text-slate-600 mb-0.5 truncate">${cat.name}</div>
                 <div class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2 truncate">
-                  <span class="text-xl shrink-0">${task.icon}</span>
+                  <span class="text-xl shrink-0">${task.icon || '📋'}</span>
                   <span class="truncate">${task.name}</span>
                 </div>
                 <div class="flex items-baseline justify-between mt-1.5">
@@ -947,9 +1199,10 @@
       const gridHeading = document.getElementById('action-modal-grid-heading');
 
       if (active) {
-        const currentTask = GH_TASKS.find(t => t.id === active.taskId) || GH_TASKS[0];
+        const currentTask = state.tasks.find(t => t.id === active.taskId) || state.tasks[0] || { icon: '📋', name: '業務', categoryId: state.categories[0]?.id };
+        const currentCat = getCategoryStyle(currentTask.categoryId);
         activePanel.classList.remove('hidden');
-        document.getElementById('action-modal-current-task').textContent = `${currentTask.icon} ${currentTask.name}`;
+        document.getElementById('action-modal-current-task').textContent = `${currentTask.icon || '📋'} ${currentTask.name}（${currentCat.name}）`;
         document.getElementById('action-modal-start-time').textContent = `開始時刻：${formatTimeFullStr(active.startTime)}`;
         document.getElementById('action-modal-live-timer').textContent = formatDurationHMS(Date.now() - active.startTime);
         gridHeading.textContent = '別の業務へ切り替える場合は以下をタップ（前の業務は自動記録）';
@@ -958,33 +1211,38 @@
         gridHeading.textContent = '今から始める業務をタップしてください';
       }
 
-      // カテゴリー別全12業務ボタンを描画
+      // カテゴリー別業務ボタンを描画
       const gridContainer = document.getElementById('action-modal-task-grid');
-      const catOrder = ['direct', 'life', 'indirect', 'other'];
 
-      gridContainer.innerHTML = catOrder.map(catKey => {
-        const cat = CATEGORIES[catKey];
-        const tasksInCat = GH_TASKS.filter(t => t.category === catKey);
+      gridContainer.innerHTML = state.categories.map(rawCat => {
+        const cat = getCategoryStyle(rawCat.id);
+        const tasksInCat = state.tasks.filter(t => t.categoryId === rawCat.id);
 
-        const buttonsHtml = tasksInCat.map(task => {
-          const isCurrent = active && active.taskId === task.id;
-          const btnClass = isCurrent ? cat.activeBtnClass : cat.btnClass;
-          return `
-            <button type="button" onclick="selectTaskForModalStaff('${task.id}')" class="ipad-btn p-3.5 sm:p-4 rounded-2xl border-2 font-extrabold text-left transition active:scale-95 flex items-center justify-between gap-2 shadow-2xs ${btnClass}">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <span class="text-2xl shrink-0">${task.icon}</span>
-                <span class="text-sm sm:text-base leading-snug break-words">${task.name}</span>
-              </div>
-              ${isCurrent ? '<span class="text-[11px] bg-white/25 px-2 py-0.5 rounded-full shrink-0 font-extrabold">計測中</span>' : ''}
-            </button>
-          `;
-        }).join('');
+        const buttonsHtml = tasksInCat.length > 0
+          ? tasksInCat.map(task => {
+              const isCurrent = active && active.taskId === task.id;
+              const btnClass = isCurrent ? cat.activeBtnClass : cat.btnClass;
+              return `
+                <button type="button" onclick="selectTaskForModalStaff('${task.id}')" class="ipad-btn p-3.5 sm:p-4 rounded-2xl border-2 font-extrabold text-left transition active:scale-95 flex items-center justify-between gap-2 shadow-2xs ${btnClass}">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="text-2xl shrink-0">${task.icon || '📋'}</span>
+                    <div class="min-w-0">
+                      <div class="text-sm sm:text-base leading-snug break-words">${task.name}</div>
+                      ${task.memo ? `<div class="text-[11px] font-medium opacity-80 truncate">${task.memo}</div>` : ''}
+                    </div>
+                  </div>
+                  ${isCurrent ? '<span class="text-[11px] bg-white/25 px-2 py-0.5 rounded-full shrink-0 font-extrabold">計測中</span>' : ''}
+                </button>
+              `;
+            }).join('')
+          : `<div class="col-span-full text-xs text-slate-400 bg-slate-50 border border-dashed border-slate-200 rounded-xl p-3">このカテゴリーには業務項目が登録されていません（「職員・業務設定」タブから追加できます）</div>`;
 
         return `
           <div>
             <div class="flex items-center gap-2 mb-2">
               <span class="w-3 h-3 rounded-full ${cat.dotColor}"></span>
               <span class="text-xs sm:text-sm font-extrabold text-slate-700">${cat.name}</span>
+              <span class="text-[11px] font-bold text-slate-400">(${cat.groupLabel})</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               ${buttonsHtml}
@@ -1005,7 +1263,7 @@
     function selectTaskForModalStaff(taskId) {
       if (!modalStaffId) return;
       const staff = state.staffList.find(s => s.id === modalStaffId);
-      const task = GH_TASKS.find(t => t.id === taskId);
+      const task = state.tasks.find(t => t.id === taskId);
       if (!staff || !task) return;
 
       const now = Date.now();
@@ -1052,7 +1310,7 @@
         return;
       }
 
-      const prevTask = GH_TASKS.find(t => t.id === currentActive.taskId);
+      const prevTask = state.tasks.find(t => t.id === currentActive.taskId);
       finalizeActiveTimer(staff.id, Date.now());
       delete state.activeTimers[staff.id];
 
@@ -1068,16 +1326,20 @@
       if (!active) return;
 
       const staff = state.staffList.find(s => s.id === staffId);
-      const task = GH_TASKS.find(t => t.id === active.taskId) || GH_TASKS[0];
+      const task = state.tasks.find(t => t.id === active.taskId) || state.tasks[0] || { id: 't_unknown', name: '業務', categoryId: state.categories[0]?.id || 'cat_other', memo: '' };
+      const cat = getCategoryStyle(task.categoryId);
       const durationMs = Math.max(1000, endTime - active.startTime);
 
       state.records.unshift({
         id: 'rec_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
         staffId: staffId,
         staffName: staff ? staff.name : '不明',
-        category: task.category,
+        categoryId: cat.id,
+        categoryName: cat.name,
+        reportGroup: cat.group,
         taskId: task.id,
         taskName: task.name,
+        memo: task.memo || '',
         startTime: active.startTime,
         endTime: active.startTime + durationMs
       });
@@ -1118,6 +1380,18 @@
       select.value = currentVal || 'ALL';
     }
 
+    function getRecordGroupAndCat(rec) {
+      const cat = state.categories.find(c => c.id === rec.categoryId);
+      if (cat) {
+        const style = getCategoryStyle(cat.id);
+        return { group: style.group, catId: cat.id, catName: cat.name, color: style.chartColor };
+      }
+      // 旧形式互換フォールバック
+      const fallbackGroup = rec.reportGroup || (rec.category === 'direct' ? 'direct' : (rec.category === 'indirect' ? 'indirect' : 'other'));
+      const groupInfo = REPORT_GROUPS[fallbackGroup] || REPORT_GROUPS.other;
+      return { group: fallbackGroup, catId: rec.categoryId || fallbackGroup, catName: rec.categoryName || groupInfo.label, color: groupInfo.color };
+    }
+
     function renderAnalytics() {
       const targetStaff = document.getElementById('analytics-staff-filter').value;
       const records = targetStaff === 'ALL'
@@ -1125,28 +1399,33 @@
         : state.records.filter(r => r.staffName === targetStaff);
 
       let totalMinutes = 0;
-      const catMinutes = { direct: 0, life: 0, indirect: 0, other: 0 };
+      const groupMinutes = { direct: 0, indirect: 0, other: 0 };
+      const catMinutesMap = {};
+      state.categories.forEach(c => {
+        catMinutesMap[c.id] = { id: c.id, name: c.name, minutes: 0, color: getCategoryStyle(c.id).chartColor };
+      });
+
       const taskMinutesMap = {};
-      const staffCatMap = {};
+      const staffGroupMap = {};
       const shiftMap = {
-        early: { label: '早番 (07:00〜10:00)', direct: 0, life: 0, indirect: 0, other: 0, count: 0 },
-        day:   { label: '日中 (10:00〜16:00)', direct: 0, life: 0, indirect: 0, other: 0, count: 0 },
-        late:  { label: '遅番 (16:00〜20:00)', direct: 0, life: 0, indirect: 0, other: 0, count: 0 },
-        night: { label: '夜勤 (20:00〜翌07:00)', direct: 0, life: 0, indirect: 0, other: 0, count: 0 }
+        early: { label: '早番 (06:00〜10:59)', direct: 0, indirect: 0, other: 0, count: 0 },
+        day:   { label: '日中 (11:00〜15:59)', direct: 0, indirect: 0, other: 0, count: 0 },
+        late:  { label: '遅番 (16:00〜20:59)', direct: 0, indirect: 0, other: 0, count: 0 },
+        night: { label: '夜勤 (21:00〜05:59)', direct: 0, indirect: 0, other: 0, count: 0 }
       };
 
       state.staffList.forEach(s => {
-        staffCatMap[s.name] = { direct: 0, life: 0, indirect: 0, other: 0 };
+        staffGroupMap[s.name] = { direct: 0, indirect: 0, other: 0 };
       });
 
       // 職員別比較グラフは全職員分を集計
       state.records.forEach(rec => {
         const mins = (rec.endTime - rec.startTime) / 60000;
-        const cat = CATEGORIES[rec.category] ? rec.category : 'other';
-        if (!staffCatMap[rec.staffName]) {
-          staffCatMap[rec.staffName] = { direct: 0, life: 0, indirect: 0, other: 0 };
+        const info = getRecordGroupAndCat(rec);
+        if (!staffGroupMap[rec.staffName]) {
+          staffGroupMap[rec.staffName] = { direct: 0, indirect: 0, other: 0 };
         }
-        staffCatMap[rec.staffName][cat] += mins;
+        staffGroupMap[rec.staffName][info.group] += mins;
       });
 
       // フィルター対象の集計
@@ -1154,63 +1433,68 @@
         const mins = (rec.endTime - rec.startTime) / 60000;
         totalMinutes += mins;
 
-        const cat = CATEGORIES[rec.category] ? rec.category : 'other';
-        catMinutes[cat] += mins;
+        const info = getRecordGroupAndCat(rec);
+        groupMinutes[info.group] += mins;
+
+        if (!catMinutesMap[info.catId]) {
+          catMinutesMap[info.catId] = { id: info.catId, name: info.catName, minutes: 0, color: info.color };
+        }
+        catMinutesMap[info.catId].minutes += mins;
 
         if (!taskMinutesMap[rec.taskName]) {
-          taskMinutesMap[rec.taskName] = { minutes: 0, category: cat };
+          taskMinutesMap[rec.taskName] = { minutes: 0, color: info.color };
         }
         taskMinutesMap[rec.taskName].minutes += mins;
 
         const shift = getShiftZone(rec.startTime).id;
-        shiftMap[shift][cat] += mins;
+        shiftMap[shift][info.group] += mins;
         shiftMap[shift].count += 1;
       });
 
       // サマリーカード更新
       document.getElementById('stat-total-time').textContent = formatMinutesReadable(totalMinutes);
 
-      const directPct = totalMinutes > 0 ? Math.round((catMinutes.direct / totalMinutes) * 100) : 0;
+      const directPct = totalMinutes > 0 ? Math.round((groupMinutes.direct / totalMinutes) * 100) : 0;
       document.getElementById('stat-direct-ratio').textContent = `${directPct}%`;
-      document.getElementById('stat-direct-time').textContent = formatMinutesReadable(catMinutes.direct);
+      document.getElementById('stat-direct-time').textContent = formatMinutesReadable(groupMinutes.direct);
 
-      const indirectPct = totalMinutes > 0 ? Math.round((catMinutes.indirect / totalMinutes) * 100) : 0;
+      const indirectPct = totalMinutes > 0 ? Math.round((groupMinutes.indirect / totalMinutes) * 100) : 0;
       document.getElementById('stat-indirect-ratio').textContent = `${indirectPct}%`;
-      document.getElementById('stat-indirect-time').textContent = formatMinutesReadable(catMinutes.indirect);
+      document.getElementById('stat-indirect-time').textContent = formatMinutesReadable(groupMinutes.indirect);
 
       document.getElementById('stat-record-count').textContent = `${records.length}件`;
       const avgMins = records.length > 0 ? Math.round(totalMinutes / records.length) : 0;
       document.getElementById('stat-avg-duration').textContent = `${avgMins}分`;
 
-      // ① カテゴリー内訳リスト
+      // ① カテゴリー内訳リスト（登録済みカテゴリー別）
+      const catListArr = Object.values(catMinutesMap);
       const breakdownList = document.getElementById('category-breakdown-list');
-      breakdownList.innerHTML = Object.keys(CATEGORIES).map(key => {
-        const cat = CATEGORIES[key];
-        const m = catMinutes[key];
+      breakdownList.innerHTML = catListArr.map(item => {
+        const m = item.minutes;
         const pct = totalMinutes > 0 ? ((m / totalMinutes) * 100).toFixed(1) : '0.0';
         return `
           <div class="flex items-center justify-between text-sm">
-            <div class="flex items-center gap-2">
-              <span class="w-3 h-3 rounded-full ${cat.dotColor}"></span>
-              <span class="font-bold text-slate-700">${cat.name}</span>
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-3 h-3 rounded-full shrink-0" style="background-color:${item.color}"></span>
+              <span class="font-bold text-slate-700 truncate">${item.name}</span>
             </div>
-            <div class="font-mono font-extrabold text-slate-800 tabular-nums">
+            <div class="font-mono font-extrabold text-slate-800 tabular-nums shrink-0 ml-2">
               ${formatMinutesReadable(m)} <span class="text-xs font-normal text-slate-500">(${pct}%)</span>
             </div>
           </div>
         `;
       }).join('');
 
-      // ① ドーナツチャート
+      // ① ドーナツチャート（登録済みカテゴリー別）
       if (categoryChartInstance) categoryChartInstance.destroy();
       const catCtx = document.getElementById('categoryChart').getContext('2d');
       categoryChartInstance = new Chart(catCtx, {
         type: 'doughnut',
         data: {
-          labels: Object.values(CATEGORIES).map(c => c.shortName),
+          labels: catListArr.map(c => c.name),
           datasets: [{
-            data: Object.keys(CATEGORIES).map(k => Math.round(catMinutes[k])),
-            backgroundColor: Object.values(CATEGORIES).map(c => c.chartColor),
+            data: catListArr.map(c => Math.round(c.minutes)),
+            backgroundColor: catListArr.map(c => c.color),
             borderWidth: 2,
             borderColor: '#ffffff'
           }]
@@ -1233,7 +1517,7 @@
       // ② 業務項目別ランキング（横棒グラフ）
       const sortedTasks = Object.entries(taskMinutesMap)
         .sort((a, b) => b[1].minutes - a[1].minutes)
-        .slice(0, 12);
+        .slice(0, 15);
 
       if (taskRankingChartInstance) taskRankingChartInstance.destroy();
       const rankCtx = document.getElementById('taskRankingChart').getContext('2d');
@@ -1244,7 +1528,7 @@
           datasets: [{
             label: '所要時間（分）',
             data: sortedTasks.map(item => Math.round(item[1].minutes)),
-            backgroundColor: sortedTasks.map(item => CATEGORIES[item[1].category].chartColor),
+            backgroundColor: sortedTasks.map(item => item[1].color),
             borderRadius: 6
           }]
         },
@@ -1272,18 +1556,19 @@
         }
       });
 
-      // ③ 職員別業務バランス（積み上げ横棒グラフ）
-      const staffNames = Object.keys(staffCatMap);
+      // ③ 職員別業務バランス（集計区分別 積み上げ横棒グラフ）
+      const staffNames = Object.keys(staffGroupMap);
+      const groupKeys = ['direct', 'indirect', 'other'];
       if (staffBalanceChartInstance) staffBalanceChartInstance.destroy();
       const staffCtx = document.getElementById('staffBalanceChart').getContext('2d');
       staffBalanceChartInstance = new Chart(staffCtx, {
         type: 'bar',
         data: {
           labels: staffNames,
-          datasets: Object.keys(CATEGORIES).map(catKey => ({
-            label: CATEGORIES[catKey].shortName,
-            data: staffNames.map(name => Math.round(staffCatMap[name][catKey])),
-            backgroundColor: CATEGORIES[catKey].chartColor,
+          datasets: groupKeys.map(gKey => ({
+            label: REPORT_GROUPS[gKey].label,
+            data: staffNames.map(name => Math.round(staffGroupMap[name][gKey])),
+            backgroundColor: REPORT_GROUPS[gKey].color,
             borderRadius: 4
           }))
         },
@@ -1316,12 +1601,11 @@
       // ④ シフト帯別の自動集計表
       const shiftTbody = document.getElementById('shift-table-body');
       shiftTbody.innerHTML = Object.values(shiftMap).map(row => {
-        const rowTotal = row.direct + row.life + row.indirect + row.other;
+        const rowTotal = row.direct + row.indirect + row.other;
         return `
           <tr class="hover:bg-slate-50">
             <td class="py-3 px-4 font-extrabold text-slate-800">${row.label}</td>
             <td class="py-3 px-4 tabular-nums">${formatMinutesReadable(row.direct)}</td>
-            <td class="py-3 px-4 tabular-nums">${formatMinutesReadable(row.life)}</td>
             <td class="py-3 px-4 tabular-nums">${formatMinutesReadable(row.indirect)}</td>
             <td class="py-3 px-4 tabular-nums">${formatMinutesReadable(row.other)}</td>
             <td class="py-3 px-4 text-right font-extrabold text-slate-800 tabular-nums">
@@ -1337,10 +1621,16 @@
     // =========================================================================
     function populateHistoryFilters() {
       const staffFilter = document.getElementById('filter-staff');
-      const currentVal = staffFilter.value;
+      const currentStaffVal = staffFilter.value;
       staffFilter.innerHTML = `<option value="ALL">すべての職員</option>` +
         state.staffList.map(s => `<option value="${s.name}">${s.name}</option>`).join('');
-      staffFilter.value = currentVal || 'ALL';
+      staffFilter.value = currentStaffVal || 'ALL';
+
+      const catFilter = document.getElementById('filter-category');
+      const currentCatVal = catFilter.value;
+      catFilter.innerHTML = `<option value="ALL">すべてのカテゴリー</option>` +
+        state.categories.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+      catFilter.value = currentCatVal || 'ALL';
     }
 
     function renderHistoryTable() {
@@ -1350,14 +1640,17 @@
 
       const filtered = state.records.filter(rec => {
         if (staffFilter !== 'ALL' && rec.staffName !== staffFilter) return false;
-        if (catFilter !== 'ALL' && rec.category !== catFilter) return false;
+        if (catFilter !== 'ALL') {
+          const info = getRecordGroupAndCat(rec);
+          if (info.catId !== catFilter) return false;
+        }
         return true;
       });
 
       if (filtered.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="7" class="py-10 text-center text-slate-400 font-medium">
+            <td colspan="8" class="py-10 text-center text-slate-400 font-medium">
               表示する履歴データがありません。「タイム計測」画面から計測を行ってください。
             </td>
           </tr>
@@ -1366,15 +1659,16 @@
       }
 
       tbody.innerHTML = filtered.map(rec => {
-        const cat = CATEGORIES[rec.category] || CATEGORIES.other;
+        const info = getRecordGroupAndCat(rec);
+        const catStyle = getCategoryStyle(info.catId);
         const durationMins = Math.max(1, Math.round((rec.endTime - rec.startTime) / 60000));
         return `
           <tr class="hover:bg-slate-50 transition">
             <td class="py-3 px-4 text-slate-600 tabular-nums whitespace-nowrap">${formatDateStr(rec.startTime)}</td>
             <td class="py-3 px-4 font-extrabold text-slate-800 whitespace-nowrap">${rec.staffName}</td>
             <td class="py-3 px-4 whitespace-nowrap">
-              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold border ${cat.badgeClass}">
-                ${cat.shortName}
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold border ${catStyle.badgeClass}">
+                ${info.catName}
               </span>
             </td>
             <td class="py-3 px-4 font-bold text-slate-800">${rec.taskName}</td>
@@ -1383,6 +1677,9 @@
             </td>
             <td class="py-3 px-4 text-right font-extrabold text-teal-700 tabular-nums whitespace-nowrap">
               ${durationMins}分
+            </td>
+            <td class="py-3 px-4 text-xs text-slate-600 max-w-[180px] truncate" title="${rec.memo || ''}">
+              ${rec.memo || '<span class="text-slate-300">-</span>'}
             </td>
             <td class="py-3 px-4 text-center whitespace-nowrap">
               <div class="inline-flex items-center gap-1.5">
@@ -1396,6 +1693,13 @@
             </td>
           </tr>
         `;
+      }).join('');
+    }
+
+    function buildTaskSelectOptions() {
+      return state.tasks.map(t => {
+        const cat = getCategoryStyle(t.categoryId);
+        return `<option value="${t.id}">[${cat.name}] ${t.icon || '📋'} ${t.name}</option>`;
       }).join('');
     }
 
@@ -1415,11 +1719,17 @@
       staffSelect.value = rec.staffName;
 
       const taskSelect = document.getElementById('edit-task');
-      taskSelect.innerHTML = GH_TASKS.map(t => `<option value="${t.id}">[${CATEGORIES[t.category].shortName}] ${t.name}</option>`).join('');
-      taskSelect.value = rec.taskId;
+      taskSelect.innerHTML = buildTaskSelectOptions();
+      if (state.tasks.some(t => t.id === rec.taskId)) {
+        taskSelect.value = rec.taskId;
+      } else {
+        const matched = state.tasks.find(t => t.name === rec.taskName);
+        if (matched) taskSelect.value = matched.id;
+      }
 
       document.getElementById('edit-start-time').value = formatTimeFullStr(rec.startTime);
       document.getElementById('edit-end-time').value = formatTimeFullStr(rec.endTime);
+      document.getElementById('edit-memo').value = rec.memo || '';
 
       openModal('edit-history-modal');
     }
@@ -1434,10 +1744,11 @@
       staffSelect.innerHTML = state.staffList.map(s => `<option value="${s.name}">${s.name}</option>`).join('');
 
       const taskSelect = document.getElementById('edit-task');
-      taskSelect.innerHTML = GH_TASKS.map(t => `<option value="${t.id}">[${CATEGORIES[t.category].shortName}] ${t.name}</option>`).join('');
+      taskSelect.innerHTML = buildTaskSelectOptions();
 
       document.getElementById('edit-start-time').value = formatTimeFullStr(now - 15 * 60000);
       document.getElementById('edit-end-time').value = formatTimeFullStr(now);
+      document.getElementById('edit-memo').value = '';
 
       openModal('edit-history-modal');
     }
@@ -1450,8 +1761,10 @@
       const taskId = document.getElementById('edit-task').value;
       const startTimeStr = document.getElementById('edit-start-time').value;
       const endTimeStr = document.getElementById('edit-end-time').value;
+      const memo = document.getElementById('edit-memo').value.trim();
 
-      const task = GH_TASKS.find(t => t.id === taskId) || GH_TASKS[0];
+      const task = state.tasks.find(t => t.id === taskId) || state.tasks[0] || { id: 't_manual', name: '業務', categoryId: state.categories[0]?.id || 'cat_other' };
+      const cat = getCategoryStyle(task.categoryId);
       const staff = state.staffList.find(s => s.name === staffName);
 
       const startMs = new Date(`${dateStr}T${startTimeStr}`).getTime();
@@ -1468,9 +1781,12 @@
             ...state.records[idx],
             staffId: staff ? staff.id : state.records[idx].staffId,
             staffName: staffName,
-            category: task.category,
+            categoryId: cat.id,
+            categoryName: cat.name,
+            reportGroup: cat.group,
             taskId: task.id,
             taskName: task.name,
+            memo: memo,
             startTime: startMs,
             endTime: endMs
           };
@@ -1481,9 +1797,12 @@
           id: 'rec_' + Date.now(),
           staffId: staff ? staff.id : 'manual',
           staffName: staffName,
-          category: task.category,
+          categoryId: cat.id,
+          categoryName: cat.name,
+          reportGroup: cat.group,
           taskId: task.id,
           taskName: task.name,
+          memo: memo,
           startTime: startMs,
           endTime: endMs
         });
@@ -1503,7 +1822,7 @@
     }
 
     // =========================================================================
-    // 8. 職員・設定画面（追加・名前変更・削除・並び替え・サンプル・初期化）
+    // 8. 職員・カテゴリー・業務項目設定画面
     // =========================================================================
     function renderSettingsLists() {
       // 職員リスト
@@ -1525,20 +1844,12 @@
         </div>
       `).join('');
 
-      // 業務項目一覧プレビュー
-      const taskPreviewEl = document.getElementById('settings-task-preview');
-      taskPreviewEl.innerHTML = GH_TASKS.map(task => {
-        const cat = CATEGORIES[task.category];
-        return `
-          <div class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50/60">
-            <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold border shrink-0 ${cat.badgeClass}">${cat.shortName}</span>
-            <span class="text-base shrink-0">${task.icon}</span>
-            <span class="text-xs sm:text-sm font-bold text-slate-800 truncate">${task.name}</span>
-          </div>
-        `;
-      }).join('');
+      renderSettingsCategoryList();
+      populateTaskCategorySelects();
+      renderSettingsTaskList();
     }
 
+    // --- 職員管理 ---
     function addStaff(e) {
       e.preventDefault();
       const input = document.getElementById('new-staff-name');
@@ -1605,6 +1916,376 @@
       showToast('職員をリストから削除しました', 'info');
     }
 
+    // --- ① 業務カテゴリー設定 ---
+    function renderSettingsCategoryList() {
+      const catListEl = document.getElementById('settings-category-list');
+      if (!catListEl) return;
+
+      catListEl.innerHTML = state.categories.map((cat, idx) => {
+        const style = getCategoryStyle(cat.id);
+        const taskCount = state.tasks.filter(t => t.categoryId === cat.id).length;
+
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between px-3.5 py-3 bg-white hover:bg-slate-50 gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-4 h-4 rounded-full shrink-0 ${style.dotColor}"></span>
+              <div class="min-w-0">
+                <div class="font-extrabold text-slate-800 truncate text-sm sm:text-base">${cat.name}</div>
+                <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md border ${style.badgeClass}">${style.groupLabel}</span>
+                  <span class="text-[11px] font-bold text-slate-500">項目数: ${taskCount}件</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
+              <button type="button" onclick="moveCategory(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-30 text-slate-700 text-xs font-extrabold" title="上へ移動">↑</button>
+              <button type="button" onclick="moveCategory(${idx}, 1)" ${idx === state.categories.length - 1 ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-30 text-slate-700 text-xs font-extrabold" title="下へ移動">↓</button>
+              <button type="button" onclick="openEditCategoryModal('${cat.id}')" class="text-xs font-bold text-slate-700 bg-slate-100 hover:bg-teal-50 hover:text-teal-700 border border-slate-200 px-2.5 py-1.5 rounded-lg">編集</button>
+              <button type="button" onclick="requestDeleteCategory('${cat.id}')" class="text-xs font-extrabold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-2.5 py-1.5 rounded-lg">削除</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addCategory(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('new-cat-name');
+      const colorInput = document.getElementById('new-cat-color');
+      const groupInput = document.getElementById('new-cat-group');
+
+      const name = nameInput.value.trim();
+      if (!name) return;
+
+      const newCat = {
+        id: 'cat_' + Date.now() + '_' + Math.random().toString(36).substring(2, 5),
+        name: name,
+        color: colorInput.value || 'blue',
+        group: groupInput.value || 'other'
+      };
+
+      state.categories.push(newCat);
+      nameInput.value = '';
+
+      saveState();
+      renderSettingsLists();
+      renderAll();
+
+      // 追加したカテゴリーを「② 業務項目設定」の選択欄に自動選択してすぐ項目追加できるようにする
+      const taskCatSelect = document.getElementById('new-task-category');
+      if (taskCatSelect) taskCatSelect.value = newCat.id;
+
+      showToast(`カテゴリー「${name}」を追加しました`);
+    }
+
+    function moveCategory(index, direction) {
+      const targetIndex = index + direction;
+      if (targetIndex < 0 || targetIndex >= state.categories.length) return;
+      const temp = state.categories[index];
+      state.categories[index] = state.categories[targetIndex];
+      state.categories[targetIndex] = temp;
+
+      saveState();
+      renderSettingsLists();
+      renderAll();
+    }
+
+    function openEditCategoryModal(catId) {
+      const cat = state.categories.find(c => c.id === catId);
+      if (!cat) return;
+
+      document.getElementById('edit-cat-id').value = cat.id;
+      document.getElementById('edit-cat-name').value = cat.name;
+      document.getElementById('edit-cat-color').value = cat.color || 'blue';
+      document.getElementById('edit-cat-group').value = cat.group || 'other';
+      openModal('edit-category-modal');
+    }
+
+    function saveCategoryEdit(e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-cat-id').value;
+      const name = document.getElementById('edit-cat-name').value.trim();
+      const color = document.getElementById('edit-cat-color').value;
+      const group = document.getElementById('edit-cat-group').value;
+      if (!name) return;
+
+      const cat = state.categories.find(c => c.id === id);
+      if (cat) {
+        cat.name = name;
+        cat.color = color;
+        cat.group = group;
+
+        // 過去履歴のカテゴリー名・集計区分も最新名称に同期
+        state.records.forEach(r => {
+          if (r.categoryId === id) {
+            r.categoryName = name;
+            r.reportGroup = group;
+          }
+        });
+
+        saveState();
+        closeModal('edit-category-modal');
+        renderSettingsLists();
+        renderAll();
+        showToast(`カテゴリー「${name}」を更新しました`);
+      }
+    }
+
+    function requestDeleteCategory(catId) {
+      if (state.categories.length <= 1) {
+        showToast('カテゴリーは最低1つ必要です。削除できません。', 'error');
+        return;
+      }
+
+      const cat = state.categories.find(c => c.id === catId);
+      if (!cat) return;
+
+      const linkedTasks = state.tasks.filter(t => t.categoryId === catId);
+      document.getElementById('delete-cat-id').value = catId;
+
+      const moveBox = document.getElementById('delete-cat-move-box');
+      const targetSelect = document.getElementById('delete-cat-target');
+      const otherCats = state.categories.filter(c => c.id !== catId);
+
+      if (linkedTasks.length > 0) {
+        document.getElementById('delete-cat-message').innerHTML =
+          `カテゴリー<strong>「${cat.name}」</strong>には、紐づく業務項目が<strong>${linkedTasks.length}件</strong>あります。削除方法を選んでください。`;
+        moveBox.classList.remove('hidden');
+        targetSelect.innerHTML = otherCats.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+      } else {
+        document.getElementById('delete-cat-message').innerHTML =
+          `カテゴリー<strong>「${cat.name}」</strong>を削除しますか？紐づく業務項目はありません。`;
+        moveBox.classList.add('hidden');
+      }
+
+      openModal('delete-category-modal');
+    }
+
+    function executeCategoryDelete(mode) {
+      const catId = document.getElementById('delete-cat-id').value;
+      const cat = state.categories.find(c => c.id === catId);
+      if (!cat || state.categories.length <= 1) return;
+
+      if (mode === 'move') {
+        const targetCatId = document.getElementById('delete-cat-target').value;
+        const targetCat = getCategoryStyle(targetCatId);
+        state.tasks.forEach(t => {
+          if (t.categoryId === catId) {
+            t.categoryId = targetCatId;
+          }
+        });
+        state.records.forEach(r => {
+          if (r.categoryId === catId) {
+            r.categoryId = targetCatId;
+            r.categoryName = targetCat.name;
+            r.reportGroup = targetCat.group;
+          }
+        });
+        showToast(`紐づく項目を「${targetCat.name}」へ移動し、「${cat.name}」を削除しました`, 'info');
+      } else {
+        // cascade：紐づく業務項目もまとめて削除
+        const deletedTaskIds = state.tasks.filter(t => t.categoryId === catId).map(t => t.id);
+        state.tasks = state.tasks.filter(t => t.categoryId !== catId);
+
+        // 計測中タイマーがその削除対象項目を使っていた場合は停止
+        Object.keys(state.activeTimers).forEach(staffId => {
+          if (deletedTaskIds.includes(state.activeTimers[staffId].taskId)) {
+            delete state.activeTimers[staffId];
+          }
+        });
+
+        showToast(`カテゴリー「${cat.name}」と紐づく業務項目を削除しました`, 'info');
+      }
+
+      state.categories = state.categories.filter(c => c.id !== catId);
+      closeModal('delete-category-modal');
+      saveState();
+      renderSettingsLists();
+      renderAll();
+    }
+
+    // --- ② 業務項目設定 ---
+    function populateTaskCategorySelects() {
+      const addSelect = document.getElementById('new-task-category');
+      const filterSelect = document.getElementById('settings-task-filter-cat');
+
+      if (addSelect) {
+        const prevAdd = addSelect.value;
+        addSelect.innerHTML = state.categories.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+        if (prevAdd && state.categories.some(c => c.id === prevAdd)) {
+          addSelect.value = prevAdd;
+        }
+      }
+
+      if (filterSelect) {
+        const prevFilter = filterSelect.value;
+        filterSelect.innerHTML = `<option value="ALL">すべてのカテゴリーを表示</option>` +
+          state.categories.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+        if (prevFilter && (prevFilter === 'ALL' || state.categories.some(c => c.id === prevFilter))) {
+          filterSelect.value = prevFilter;
+        }
+      }
+    }
+
+    function renderSettingsTaskList() {
+      const taskListEl = document.getElementById('settings-task-list');
+      const filterCatEl = document.getElementById('settings-task-filter-cat');
+      if (!taskListEl) return;
+
+      const selectedCatId = filterCatEl ? filterCatEl.value : 'ALL';
+      const listToShow = selectedCatId === 'ALL'
+        ? state.tasks
+        : state.tasks.filter(t => t.categoryId === selectedCatId);
+
+      if (listToShow.length === 0) {
+        taskListEl.innerHTML = `
+          <div class="p-6 text-center text-xs sm:text-sm text-slate-400 font-medium">
+            該当する業務項目がありません。上のフォームから追加してください。
+          </div>
+        `;
+        return;
+      }
+
+      taskListEl.innerHTML = listToShow.map(task => {
+        const realIdx = state.tasks.findIndex(t => t.id === task.id);
+        const cat = getCategoryStyle(task.categoryId);
+
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between px-3.5 py-3 bg-white hover:bg-slate-50 gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-xl shrink-0">${task.icon || '📋'}</span>
+              <div class="min-w-0">
+                <div class="font-extrabold text-slate-800 truncate text-sm">${task.name}</div>
+                <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md border ${cat.badgeClass}">${cat.name}</span>
+                  ${task.memo ? `<span class="text-[11px] text-slate-500 truncate">${task.memo}</span>` : ''}
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
+              <button type="button" onclick="moveTaskItem(${realIdx}, -1)" ${realIdx === 0 ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-30 text-slate-700 text-xs font-extrabold" title="上へ移動">↑</button>
+              <button type="button" onclick="moveTaskItem(${realIdx}, 1)" ${realIdx === state.tasks.length - 1 ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-30 text-slate-700 text-xs font-extrabold" title="下へ移動">↓</button>
+              <button type="button" onclick="openEditTaskModal('${task.id}')" class="text-xs font-bold text-slate-700 bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 border border-slate-200 px-2.5 py-1.5 rounded-lg">編集</button>
+              <button type="button" onclick="deleteTaskItem('${task.id}')" class="text-xs font-extrabold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-2.5 py-1.5 rounded-lg">削除</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addTaskItem(e) {
+      e.preventDefault();
+      const catSelect = document.getElementById('new-task-category');
+      const iconInput = document.getElementById('new-task-icon');
+      const nameInput = document.getElementById('new-task-name');
+      const memoInput = document.getElementById('new-task-memo');
+
+      const categoryId = catSelect.value || (state.categories[0] && state.categories[0].id);
+      const name = nameInput.value.trim();
+      const icon = (iconInput.value || '📋').trim();
+      const memo = memoInput.value.trim();
+
+      if (!categoryId || !name) return;
+
+      state.tasks.push({
+        id: 'task_' + Date.now() + '_' + Math.random().toString(36).substring(2, 5),
+        categoryId: categoryId,
+        icon: icon,
+        name: name,
+        memo: memo
+      });
+
+      nameInput.value = '';
+      memoInput.value = '';
+
+      saveState();
+      renderSettingsLists();
+      renderAll();
+      showToast(`業務項目「${name}」を追加しました`);
+    }
+
+    function moveTaskItem(index, direction) {
+      if (index < 0) return;
+      const targetIndex = index + direction;
+      if (targetIndex < 0 || targetIndex >= state.tasks.length) return;
+      const temp = state.tasks[index];
+      state.tasks[index] = state.tasks[targetIndex];
+      state.tasks[targetIndex] = temp;
+
+      saveState();
+      renderSettingsTaskList();
+      renderAll();
+    }
+
+    function openEditTaskModal(taskId) {
+      const task = state.tasks.find(t => t.id === taskId);
+      if (!task) return;
+
+      document.getElementById('edit-task-id').value = task.id;
+      const catSelect = document.getElementById('edit-task-category');
+      catSelect.innerHTML = state.categories.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+      catSelect.value = task.categoryId;
+
+      document.getElementById('edit-task-icon').value = task.icon || '📋';
+      document.getElementById('edit-task-name').value = task.name;
+      document.getElementById('edit-task-memo').value = task.memo || '';
+
+      openModal('edit-task-modal');
+    }
+
+    function saveTaskItemEdit(e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-task-id').value;
+      const categoryId = document.getElementById('edit-task-category').value;
+      const icon = (document.getElementById('edit-task-icon').value || '📋').trim();
+      const name = document.getElementById('edit-task-name').value.trim();
+      const memo = document.getElementById('edit-task-memo').value.trim();
+      if (!name) return;
+
+      const task = state.tasks.find(t => t.id === id);
+      if (task) {
+        const newCat = getCategoryStyle(categoryId);
+        task.categoryId = categoryId;
+        task.icon = icon;
+        task.name = name;
+        task.memo = memo;
+
+        // 紐づく履歴のカテゴリー情報も同期
+        state.records.forEach(r => {
+          if (r.taskId === id) {
+            r.categoryId = newCat.id;
+            r.categoryName = newCat.name;
+            r.reportGroup = newCat.group;
+            r.taskName = name;
+          }
+        });
+
+        saveState();
+        closeModal('edit-task-modal');
+        renderSettingsLists();
+        renderAll();
+        showToast(`業務項目「${name}」を更新しました`);
+      }
+    }
+
+    function deleteTaskItem(taskId) {
+      const task = state.tasks.find(t => t.id === taskId);
+      if (!task) return;
+
+      // 計測中のタイマーが該当項目の場合は停止
+      Object.keys(state.activeTimers).forEach(staffId => {
+        if (state.activeTimers[staffId].taskId === taskId) {
+          delete state.activeTimers[staffId];
+        }
+      });
+
+      state.tasks = state.tasks.filter(t => t.id !== taskId);
+      saveState();
+      renderSettingsLists();
+      renderAll();
+      showToast(`業務項目「${task.name}」を削除しました`, 'info');
+    }
+
     // 誤リセット防止の2段階確認（alert/confirm不使用）
     function confirmResetStep() {
       const btn = document.getElementById('reset-trigger-btn');
@@ -1645,20 +2326,23 @@
         return;
       }
 
-      const headers = ['日付', '職員名', 'カテゴリー', '業務名', '開始時刻', '終了時刻', '所要時間_分', 'シフト時間帯区分'];
+      const headers = ['日付', '職員名', 'カテゴリー', '集計区分', '業務名', '開始時刻', '終了時刻', '所要時間_分', 'シフト時間帯区分', 'メモ'];
       const rows = state.records.map(rec => {
-        const catName = CATEGORIES[rec.category] ? CATEGORIES[rec.category].name : 'その他';
+        const info = getRecordGroupAndCat(rec);
+        const groupLabel = REPORT_GROUPS[info.group] ? REPORT_GROUPS[info.group].label : '生活支援・その他';
         const durationMins = Math.max(1, Math.round((rec.endTime - rec.startTime) / 60000));
         const shiftLabel = getShiftZone(rec.startTime).label;
         return [
           formatDateStr(rec.startTime),
           `"${rec.staffName.replace(/"/g, '""')}"`,
-          `"${catName}"`,
+          `"${info.catName.replace(/"/g, '""')}"`,
+          `"${groupLabel}"`,
           `"${rec.taskName.replace(/"/g, '""')}"`,
           formatTimeFullStr(rec.startTime),
           formatTimeFullStr(rec.endTime),
           durationMins,
-          `"${shiftLabel}"`
+          `"${shiftLabel}"`,
+          `"${(rec.memo || '').replace(/"/g, '""')}"`
         ].join(',');
       });
 
@@ -1687,39 +2371,41 @@
       const baseMs = todayBase.getTime();
 
       const sampleFlows = [
-        // 早番 (07:00-10:00)
-        { staff: '佐藤', taskId: 't1', startH: 7.2, durM: 45 },  // 入浴・清拭介助
-        { staff: '鈴木', taskId: 't5', startH: 7.3, durM: 40 },  // 食事準備・片付け
-        { staff: '佐藤', taskId: 't3', startH: 8.0, durM: 40 },  // 食事・服薬介助
-        { staff: '鈴木', taskId: 't6', startH: 8.7, durM: 35 },  // 掃除・洗濯・環境整備
-        { staff: '佐藤', taskId: 't2', startH: 9.2, durM: 30 },  // 排泄介助
+        // 早番 (06:00-10:59)
+        { staff: '佐藤', taskId: 't1', startH: 7.2, durM: 45 },
+        { staff: '鈴木', taskId: 't5', startH: 7.3, durM: 40 },
+        { staff: '佐藤', taskId: 't3', startH: 8.0, durM: 40 },
+        { staff: '鈴木', taskId: 't6', startH: 8.7, durM: 35 },
+        { staff: '佐藤', taskId: 't2', startH: 9.2, durM: 30 },
 
-        // 日中 (10:00-16:00)
-        { staff: '高橋', taskId: 't9', startH: 10.2, durM: 25 }, // 申し送り・カンファレンス
-        { staff: '田中', taskId: 't5', startH: 11.2, durM: 40 }, // 食事準備・片付け
-        { staff: '高橋', taskId: 't3', startH: 12.0, durM: 45 }, // 食事・服薬介助
-        { staff: '田中', taskId: 't10', startH: 13.0, durM: 35 },// 医療・家族・外部連携
-        { staff: '高橋', taskId: 't4', startH: 13.5, durM: 30 }, // 移乗・移動・更衣
-        { staff: '田中', taskId: 't7', startH: 14.0, durM: 50 }, // 見守り・傾聴・レクリエーション
-        { staff: '高橋', taskId: 't8', startH: 15.0, durM: 40 }, // 介護記録・タブレット入力
-        { staff: '田中', taskId: 't11', startH: 15.2, durM: 30 },// 休憩・待機
+        // 日中 (11:00-15:59)
+        { staff: '高橋', taskId: 't9', startH: 11.2, durM: 25 },
+        { staff: '田中', taskId: 't5', startH: 11.4, durM: 40 },
+        { staff: '高橋', taskId: 't3', startH: 12.0, durM: 45 },
+        { staff: '田中', taskId: 't10', startH: 13.0, durM: 35 },
+        { staff: '高橋', taskId: 't4', startH: 13.5, durM: 30 },
+        { staff: '田中', taskId: 't7', startH: 14.0, durM: 50 },
+        { staff: '高橋', taskId: 't8', startH: 15.0, durM: 40 },
+        { staff: '田中', taskId: 't11', startH: 15.2, durM: 30 },
 
-        // 遅番 (16:00-20:00)
-        { staff: '伊藤', taskId: 't6', startH: 16.2, durM: 35 }, // 掃除・洗濯・環境整備
-        { staff: '伊藤', taskId: 't5', startH: 17.0, durM: 50 }, // 食事準備・片付け
-        { staff: '伊藤', taskId: 't3', startH: 18.0, durM: 45 }, // 食事・服薬介助
-        { staff: '伊藤', taskId: 't2', startH: 19.0, durM: 35 }, // 排泄介助
+        // 遅番 (16:00-20:59)
+        { staff: '伊藤', taskId: 't6', startH: 16.2, durM: 35 },
+        { staff: '伊藤', taskId: 't5', startH: 17.0, durM: 50 },
+        { staff: '伊藤', taskId: 't3', startH: 18.0, durM: 45 },
+        { staff: '伊藤', taskId: 't2', startH: 19.0, durM: 35 },
 
-        // 夜勤 (20:00-翌07:00)
-        { staff: '渡辺', taskId: 't9', startH: 20.5, durM: 20 }, // 申し送り・カンファレンス
-        { staff: '渡辺', taskId: 't8', startH: 21.2, durM: 45 }, // 介護記録・タブレット入力
-        { staff: '渡辺', taskId: 't7', startH: 22.5, durM: 60 }, // 見守り・傾聴・レクリエーション
-        { staff: '渡辺', taskId: 't2', startH: 2.0, durM: 30 },  // 夜間排泄介助
-        { staff: '渡辺', taskId: 't12', startH: 5.5, durM: 30 }  // その他業務
+        // 夜勤 (21:00-05:59)
+        { staff: '渡辺', taskId: 't9', startH: 21.2, durM: 20 },
+        { staff: '渡辺', taskId: 't8', startH: 21.8, durM: 45 },
+        { staff: '渡辺', taskId: 't7', startH: 22.8, durM: 60 },
+        { staff: '渡辺', taskId: 't2', startH: 2.0, durM: 30 },
+        { staff: '渡辺', taskId: 't12', startH: 5.5, durM: 30 }
       ];
 
       sampleFlows.forEach((item, idx) => {
-        const task = GH_TASKS.find(t => t.id === item.taskId) || GH_TASKS[0];
+        const task = state.tasks.find(t => t.id === item.taskId) || state.tasks[0];
+        if (!task) return;
+        const cat = getCategoryStyle(task.categoryId);
         const staff = state.staffList.find(s => s.name === item.staff) || { id: 's_demo', name: item.staff };
         const startMs = baseMs + Math.round(item.startH * 3600000);
         const endMs = startMs + item.durM * 60000;
@@ -1728,9 +2414,12 @@
           id: `demo_${Date.now()}_${idx}`,
           staffId: staff.id,
           staffName: staff.name,
-          category: task.category,
+          categoryId: cat.id,
+          categoryName: cat.name,
+          reportGroup: cat.group,
           taskId: task.id,
           taskName: task.name,
+          memo: task.memo || '',
           startTime: startMs,
           endTime: endMs
         });
